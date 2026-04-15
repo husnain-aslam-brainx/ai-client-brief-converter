@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brief Details - {{ brief.filename }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .section {
+            margin-bottom: 25px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+        }
+        .section h2 {
+            color: #0056b3;
+            margin-top: 0;
+            border-bottom: 1px solid #ced4da;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        .ambiguity-item {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+        }
+        .ambiguity-item p {
+            margin: 0;
+            font-weight: bold;
+            color: #856404;
+        }
+        .ambiguity-item textarea {
+            width: 100%;
+            min-height: 60px;
+            padding: 8px;
+            margin-top: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .button-group button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+        }
+        .button-group button:hover {
+            background-color: #218838;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            background-color: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #e2e6ea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Brief Details: {{ brief.filename }}</h1>
+
+        <div class="section">
+            <h2>Extracted Text</h2>
+            <pre>{{ brief.extracted_text }}</pre>
+        </div>
+
+        <div class="section">
+            <h2>Ambiguities for Clarification</h2>
+            {% if brief.ambiguities %}
+                <form action="/submit-clarifications/{{ brief.brief_id }}" method="post">
+                    {% for ambiguity in brief.ambiguities %}
+                        <div class="ambiguity-item">
+                            <p>Question: {{ ambiguity.question }}</p>
+                            <textarea name="clarification_{{ ambiguity.id }}" placeholder="Provide clarification...">{{ ambiguity.clarification }}</textarea>
+                        </div>
+                    {% endfor %}
+                    <div class="button-group">
+                        <button type="submit">Submit Clarifications</button>
+                    </div>
+                </form>
+            {% else %}
+                <p>No ambiguities identified.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

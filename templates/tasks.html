@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dev-Ready Tasks - {{ brief.filename }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .task-list {
+            list-style: none;
+            padding: 0;
+        }
+        .task-item {
+            background-color: #e9ecef;
+            border-left: 5px solid #007bff;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+        .task-item h2 {
+            color: #0056b3;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+        .task-item p {
+            margin-bottom: 5px;
+        }
+        .task-item .category {
+            font-style: italic;
+            color: #6c757d;
+        }
+        .no-tasks {
+            text-align: center;
+            color: #6c757d;
+            padding: 20px;
+            border: 1px dashed #ced4da;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Dev-Ready Tasks for {{ brief.filename }}</h1>
+
+        {% if brief.tasks %}
+            <ul class="task-list">
+                {% for task in brief.tasks %}
+                    <li class="task-item">
+                        <h2>{{ task.title }}</h2>
+                        <p>{{ task.description }}</p>
+                        <p class="category">Category: {{ task.category }}</p>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="no-tasks">
+                <p>No dev-ready tasks generated yet. Please ensure all ambiguities are resolved.</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
